@@ -260,7 +260,7 @@ pages['index.html'] = layout({
   </div>
 </section>
 
-<section class="coco-band" style="--bg:url(img/pool-aerial.jpg)">
+<section class="coco-band" style="--bg:url(img/events/beach-banquet.jpg)">
   <div class="wrap reveal">
     <div class="eyebrow">Dining</div>
     <h2><em>Coco</em> Restaurant</h2>
@@ -308,7 +308,7 @@ pages['rooms.html'] = layout({
   file: 'rooms.html',
   title: 'Accommodation & Room Rates | Elsalvador Beach Resort',
   desc: 'Eight room types from ₱3,488 per night, with buffet breakfast, pool and beach access at Elsalvador Beach Resort, Danao City.',
-  body: `${phead('slider.jpg', 'Accommodation', 'Accommodation', '39 comfortable rooms set in a tropical garden, a few steps from the pool and the beach.')}
+  body: `${phead('exterior-garden.jpg', 'Accommodation', 'Accommodation', '39 comfortable rooms set in a tropical garden, a few steps from the pool and the beach.')}
 <section>
   <div class="wrap">
     <div class="head reveal"><div class="eyebrow">Room types</div><h2>Find your room</h2><p>All rates are per room per night and include buffet breakfast.</p></div>
@@ -403,7 +403,7 @@ pages['facilities.html'] = layout({
   file: 'facilities.html',
   title: 'Facilities | Elsalvador Beach Resort',
   desc: 'Lagoon pool with waterfalls, outdoor jacuzzi, day-use cottages, Buddy\'s KTV, Elsa Spa, gym and function hall at Elsalvador Beach Resort.',
-  body: `${phead('pool-aerial.jpg', 'Facilities', 'Facilities', 'A tropical garden, open spaces for outdoor receptions, a lagoon pool with waterfalls, and a pool with an outdoor jacuzzi.')}
+  body: `${phead('jacuzzi.jpg', 'Facilities', 'Facilities', 'A tropical garden, open spaces for outdoor receptions, a lagoon pool with waterfalls, and a pool with an outdoor jacuzzi.')}
 <section style="padding-top:40px">
   <div class="wrap">
 ${frow('pool', ['pool-guests.jpg', 'jacuzzi.jpg', 'pool-lagoon.jpg'], 'Swim', 'Swimming pool', 'A lagoon swimming pool with waterfalls, plus a pool with an outdoor jacuzzi, all surrounded by palms. Open 8:00 AM to 5:00 PM for day guests. Proper swimwear is required.', 'Free for in-house and day-use guests')}
@@ -438,7 +438,7 @@ pages['tariff.html'] = layout({
   file: 'tariff.html',
   title: 'Day-Use Tariff & Policies | Elsalvador Beach Resort',
   desc: 'Day-use cottages, trellis, entrance fees, corkage and resort policies at Elsalvador Beach Resort, Danao City.',
-  body: `${phead('cottage-3.jpg', 'Day use', 'Day-use tariff', 'Cottages, trellis and entrance fees for guests spending the day at the resort.')}
+  body: `${phead('pool-lagoon.jpg', 'Day use', 'Day-use tariff', 'Cottages, trellis and entrance fees for guests spending the day at the resort.')}
 <section>
   <div class="wrap split" style="align-items:start">
     <div class="reveal">
@@ -480,12 +480,12 @@ ${band('Planning a day trip with the family?')}
 `});
 
 /* ---------------- EVENTS ---------------- */
-const EV = ['event-3.jpg', 'event-1.jpg', 'event-5.jpg', 'event-8.jpg', 'event-6.jpg', 'event-9.jpg', 'event-7.jpg'];
+const EV = ['beach-banquet.jpg', 'beach-wedding-aisle.jpg', 'garden-banquet.jpg', 'event-3.jpg', 'beach-table.jpg', 'garden-banquet-2.jpg', 'birthday-setup.jpg', 'event-8.jpg', 'event-9.jpg'];
 pages['events.html'] = layout({
   file: 'events.html',
   title: 'Functions & Events | Elsalvador Beach Resort',
   desc: 'Weddings, birthdays, reunions and company events by the beach at Elsalvador Beach Resort, Danao City.',
-  body: `${phead('events/event-1.jpg', 'Events', 'Functions &amp; events', 'Celebrate by the sea, in the garden, or in our function hall.')}
+  body: `${phead('events/garden-banquet.jpg', 'Events', 'Functions &amp; events', 'Celebrate by the sea, in the garden, or in our function hall.')}
 <section>
   <div class="wrap">
     <div class="cards3" style="margin-bottom:70px">
@@ -505,7 +505,7 @@ pages['coco-restaurant.html'] = layout({
   file: 'coco-restaurant.html',
   title: 'Coco Restaurant | Elsalvador Beach Resort',
   desc: 'Beachside al fresco dining at Coco Restaurant, Elsalvador Beach Resort, Danao City. Open 6:30 AM to 10:00 PM. Reservations 0966 201 4740.',
-  body: `${phead('pool-aerial.jpg', 'Coco Restaurant', '<em style="color:var(--sun-2)">Coco</em> Restaurant', 'Delicious food from breakfast to dinner, with al fresco dining by the beach.')}
+  body: `${phead('events/beach-banquet.jpg', 'Coco Restaurant', '<em style="color:var(--sun-2)">Coco</em> Restaurant', 'Delicious food from breakfast to dinner, with al fresco dining by the beach.')}
 <section>
   <div class="wrap split">
     <div class="reveal">
@@ -553,7 +553,7 @@ pages['contact.html'] = layout({
   file: 'contact.html',
   title: 'Contact & Reservations | Elsalvador Beach Resort',
   desc: 'Book your stay at Elsalvador Beach Resort, km 30 Barangay Sabang, Danao City, Cebu. Call +63 923 145 5613 or email sales@elsalvadorresort.com.',
-  body: `${phead('walkway.jpg', 'Contact', 'Come and visit us', 'Drop us your reservations through the form or give us a call. Reception is always open.')}
+  body: `${phead('resort-grounds.jpg', 'Contact', 'Come and visit us', 'Drop us your reservations through the form or give us a call. Reception is always open.')}
 <section>
   <div class="wrap c-grid">
     <div class="reveal">
