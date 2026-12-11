@@ -53,7 +53,7 @@ p{color:var(--muted)}
 .hero{position:relative;min-height:calc(100svh - var(--nav-h));display:flex;align-items:flex-end;color:#fff;overflow:hidden}
 .hero-bg{position:absolute;inset:0;background:var(--bg) center/cover;transform:scale(1.05);animation:drift 20s ease-out forwards}
 @keyframes drift{to{transform:scale(1)}}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,32,24,.25) 0%,rgba(8,32,24,.15) 40%,rgba(8,32,24,.8) 100%)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,32,24,.78) 0%,rgba(8,32,24,.5) 40%,rgba(8,32,24,.15) 75%),linear-gradient(180deg,rgba(8,32,24,.35) 0%,rgba(8,32,24,.1) 45%,rgba(8,32,24,.75) 100%)}
 .hero .wrap{position:relative;z-index:2;padding:140px 0 120px}
 .tag{display:inline-block;font-size:.75rem;letter-spacing:.22em;text-transform:uppercase;border:1px solid rgba(255,255,255,.55);padding:8px 16px;border-radius:999px;margin-bottom:24px;background:rgba(255,255,255,.08);backdrop-filter:blur(6px)}
 .hero h1{color:#fff;font-size:clamp(2.8rem,7vw,6.4rem);max-width:12ch;font-weight:400}
