@@ -1,6 +1,6 @@
 // Static site generator for the Elsalvador Beach Resort redesign.
-// Run: node build.mjs   → writes all .html pages next to this file.
-import { writeFileSync } from 'node:fs';
+// Run: node build.mjs   → writes each page as <folder>/index.html (clean URLs).
+import { writeFileSync, mkdirSync } from 'node:fs';
 
 const SITE = {
   name: 'Elsalvador Beach Resort',
@@ -182,6 +182,17 @@ const band = (h, btn = '<a href="contact.html" class="btn btn-dark">Book your st
   <div class="wrap"><div class="band reveal"><h2>${h}</h2><div class="cta">${btn}<a href="${tel(SITE.phones[0])}" class="btn btn-line">Call ${SITE.phones[0]}</a></div></div></div>
 </section>`;
 
+const HERO_SLIDES = [
+  ['pool-lagoon.jpg', 'Lagoon swimming pool surrounded by palms'],
+  ['exterior-garden.jpg', 'Garden wing rooms in the tropical garden'],
+  ['jacuzzi.jpg', 'Outdoor jacuzzi pool'],
+  ['pool-palms.jpg', 'Swimming pool under the palms'],
+  ['resort-grounds.jpg', 'Resort grounds with red-roof buildings'],
+  ['spa-entrance.jpg', 'Elsa Spa reception'],
+  ['deluxe-family-balcony.jpg', 'Deluxe Family room opening onto a garden balcony'],
+  ['coco-restaurant.jpg', 'Coco Restaurant dining area'],
+];
+
 const pages = {};
 
 /* ---------------- HOME ---------------- */
@@ -190,8 +201,11 @@ pages['index.html'] = layout({
   title: 'Elsalvador Beach Resort | Your Home in Danao City, Cebu',
   desc: 'Family beach resort in Sabang, Danao City, Cebu. 39 rooms, lagoon pools, day-use cottages, Coco Restaurant, Elsa Spa, Buddy\'s KTV and a function hall.',
   body: `
-<section class="hero" style="padding:0;--bg:url(img/pool-lagoon.jpg)">
-  <div class="hero-bg"></div>
+<section class="hero" style="padding:0" aria-roledescription="carousel" aria-label="Resort photos">
+  <div class="hero-slides">${HERO_SLIDES.map(([f, a], i) => `
+    <div class="hero-slide${i === 0 ? ' active' : ''}" style="--bg:url(img/${f})" role="img" aria-label="${a}"></div>`).join('')}
+  </div>
+  <div class="hero-dots">${HERO_SLIDES.map((_, i) => `<button${i === 0 ? ' class="active"' : ''} aria-label="Show slide ${i + 1}"></button>`).join('')}</div>
   <div class="wrap">
     <span class="tag">Sabang · Danao City · Cebu</span>
     <h1>Your home in <em>Danao City</em></h1>
@@ -260,7 +274,7 @@ pages['index.html'] = layout({
   </div>
 </section>
 
-<section class="coco-band" style="--bg:url(img/events/beach-banquet.jpg)">
+<section class="coco-band" style="--bg:url(img/coco-restaurant.jpg)">
   <div class="wrap reveal">
     <div class="eyebrow">Dining</div>
     <h2><em>Coco</em> Restaurant</h2>
@@ -505,7 +519,7 @@ pages['coco-restaurant.html'] = layout({
   file: 'coco-restaurant.html',
   title: 'Coco Restaurant | Elsalvador Beach Resort',
   desc: 'Beachside al fresco dining at Coco Restaurant, Elsalvador Beach Resort, Danao City. Open 6:30 AM to 10:00 PM. Reservations 0966 201 4740.',
-  body: `${phead('events/beach-banquet.jpg', 'Coco Restaurant', '<em style="color:var(--sun-2)">Coco</em> Restaurant', 'Delicious food from breakfast to dinner, with al fresco dining by the beach.')}
+  body: `${phead('coco-restaurant.jpg', 'Coco Restaurant', '<em style="color:var(--sun-2)">Coco</em> Restaurant', 'Delicious food from breakfast to dinner, with al fresco dining by the beach.')}
 <section>
   <div class="wrap split">
     <div class="reveal">
@@ -593,5 +607,26 @@ pages['contact.html'] = layout({
 </script>
 `});
 
-for (const [file, html] of Object.entries(pages)) writeFileSync(new URL(file, import.meta.url), html);
-console.log('Built', Object.keys(pages).length, 'pages:', Object.keys(pages).join(', '));
+// Clean URLs: each page is written as <folder>/index.html, and links point at folders.
+// Paths stay relative so the site works under a sub-path (GitHub Pages project site).
+const ROUTE = { 'index.html': '', 'rooms.html': 'rooms/', 'facilities.html': 'facilities/', 'tariff.html': 'day-use/',
+  'events.html': 'events/', 'coco-restaurant.html': 'coco-restaurant/', 'contact.html': 'contact/' };
+ROOMS.forEach(r => { ROUTE[`room-${r.slug}.html`] = `rooms/${r.slug}/`; });
+const COCO_SHADE = 'linear-gradient(110deg,rgba(0,0,0,.92),rgba(0,0,0,.5))';
+const relink = (html, dir) => {
+  const R = '../'.repeat(dir.split('/').filter(Boolean).length);
+  return html
+    .replace(/href="([a-z0-9-]+\.html)([?#][^"]*)?"/g, (m, f, rest = '') => {
+      if (!(f in ROUTE)) throw new Error('Unknown link ' + f);
+      return `href="${R + ROUTE[f] || './'}${rest}"`;
+    })
+    .replace(/class="coco-band" style="--bg:url\(img\/([^)]+)\)"/g, (m, f) => `class="coco-band" style="background-image:${COCO_SHADE},url(${R}img/${f})"`)
+    .replace(/style="--bg:url\(img\/([^)]+)\)"/g, (m, f) => `style="background-image:url(${R}img/${f})"`)
+    .replace(/(src|href)="(img\/|styles\.css|script\.js)/g, (m, a, f) => `${a}="${R}${f}`);
+};
+for (const [file, html] of Object.entries(pages)) {
+  const dir = ROUTE[file];
+  if (dir) mkdirSync(new URL(dir, import.meta.url), { recursive: true });
+  writeFileSync(new URL(dir + 'index.html', import.meta.url), relink(html, dir));
+}
+console.log('Built', Object.keys(pages).length, 'pages:', Object.values(ROUTE).map(d => '/' + d).join(', '));

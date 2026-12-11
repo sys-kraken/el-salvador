@@ -46,3 +46,19 @@ document.querySelectorAll('form.inq').forEach(form => form.addEventListener('sub
   const subject = form.dataset.subject || 'Inquiry';
   location.href = 'mailto:sales@elsalvadorresort.com?subject=' + encodeURIComponent(subject + (f.Room ? ' – ' + f.Room : '')) + '&body=' + encodeURIComponent(body);
 }));
+
+// Home hero slideshow: crossfades every 4 seconds, dots jump to a slide
+const slides = document.querySelectorAll('.hero-slide');
+const dots = document.querySelectorAll('.hero-dots button');
+if (slides.length > 1) {
+  let cur = 0, timer;
+  const show = n => {
+    slides[cur].classList.remove('active'); dots[cur]?.classList.remove('active');
+    cur = (n + slides.length) % slides.length;
+    slides[cur].classList.add('active'); dots[cur]?.classList.add('active');
+  };
+  const start = () => { clearInterval(timer); timer = setInterval(() => show(cur + 1), 4000); };
+  dots.forEach((d, i) => d.addEventListener('click', () => { show(i); start(); }));
+  document.addEventListener('visibilitychange', () => document.hidden ? clearInterval(timer) : start());
+  start();
+}

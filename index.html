@@ -15,15 +15,15 @@
 
 <header class="nav">
   <div class="wrap">
-    <a href="index.html" class="brand"><img src="img/logo.png" alt="Elsalvador Beach Resort"></a>
+    <a href="./" class="brand"><img src="img/logo.png" alt="Elsalvador Beach Resort"></a>
     <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="links"><span></span><span></span></button>
     <nav class="links" id="links">
-      <a href="rooms.html">Accommodation</a>
-      <a href="facilities.html">Facilities</a>
-      <a href="tariff.html">Day Use</a>
-      <a href="events.html">Events</a>
-      <a href="coco-restaurant.html">Coco Restaurant</a>
-      <a href="contact.html">Contact</a>
+      <a href="rooms/">Accommodation</a>
+      <a href="facilities/">Facilities</a>
+      <a href="day-use/">Day Use</a>
+      <a href="events/">Events</a>
+      <a href="coco-restaurant/">Coco Restaurant</a>
+      <a href="contact/">Contact</a>
       <a href="#" class="btn btn-sun" data-rates>Room rates</a>
     </nav>
   </div>
@@ -31,14 +31,24 @@
 
 <main>
 
-<section class="hero" style="padding:0;--bg:url(img/pool-lagoon.jpg)">
-  <div class="hero-bg"></div>
+<section class="hero" style="padding:0" aria-roledescription="carousel" aria-label="Resort photos">
+  <div class="hero-slides">
+    <div class="hero-slide active" style="background-image:url(img/pool-lagoon.jpg)" role="img" aria-label="Lagoon swimming pool surrounded by palms"></div>
+    <div class="hero-slide" style="background-image:url(img/exterior-garden.jpg)" role="img" aria-label="Garden wing rooms in the tropical garden"></div>
+    <div class="hero-slide" style="background-image:url(img/jacuzzi.jpg)" role="img" aria-label="Outdoor jacuzzi pool"></div>
+    <div class="hero-slide" style="background-image:url(img/pool-palms.jpg)" role="img" aria-label="Swimming pool under the palms"></div>
+    <div class="hero-slide" style="background-image:url(img/resort-grounds.jpg)" role="img" aria-label="Resort grounds with red-roof buildings"></div>
+    <div class="hero-slide" style="background-image:url(img/spa-entrance.jpg)" role="img" aria-label="Elsa Spa reception"></div>
+    <div class="hero-slide" style="background-image:url(img/deluxe-family-balcony.jpg)" role="img" aria-label="Deluxe Family room opening onto a garden balcony"></div>
+    <div class="hero-slide" style="background-image:url(img/coco-restaurant.jpg)" role="img" aria-label="Coco Restaurant dining area"></div>
+  </div>
+  <div class="hero-dots"><button class="active" aria-label="Show slide 1"></button><button aria-label="Show slide 2"></button><button aria-label="Show slide 3"></button><button aria-label="Show slide 4"></button><button aria-label="Show slide 5"></button><button aria-label="Show slide 6"></button><button aria-label="Show slide 7"></button><button aria-label="Show slide 8"></button></div>
   <div class="wrap">
     <span class="tag">Sabang · Danao City · Cebu</span>
     <h1>Your home in <em>Danao City</em></h1>
     <p>Step away from the city's hustle. Slow down by the sea with your family, swim in tropical pools, and make memories that last a lifetime.</p>
     <div class="cta">
-      <a href="rooms.html" class="btn btn-sun">Explore rooms</a>
+      <a href="rooms/" class="btn btn-sun">Explore rooms</a>
       <a href="#" class="btn btn-ghost" data-rates>See 2026 room rates</a>
     </div>
   </div>
@@ -77,10 +87,10 @@
   <div class="wrap">
     <div class="head row reveal">
       <div><div class="eyebrow">Accommodation</div><h2>Rest easy, wake up to garden and sea</h2><p>Every room includes buffet breakfast, free use of the pool and beach, WiFi, free gym access, and 20% off at Elsa Spa and Buddy's KTV.</p></div>
-      <a href="rooms.html" class="btn btn-line">All 8 room types</a>
+      <a href="rooms/" class="btn btn-line">All 8 room types</a>
     </div>
     <div class="room-grid">
-      <a class="room reveal" href="room-garden-view-economy.html">
+      <a class="room reveal" href="rooms/garden-view-economy/">
         <div class="ph"><img src="img/rooms/garden-view-economy-2.jpg" alt="Garden View Economy" loading="lazy"></div>
         <div class="body">
           <h3>Garden View Economy</h3>
@@ -91,7 +101,7 @@
           </div>
         </div>
       </a>
-      <a class="room reveal" href="room-deluxe-garden-wing.html">
+      <a class="room reveal" href="rooms/deluxe-garden-wing/">
         <div class="ph"><img src="img/rooms/deluxe-garden-wing-3.jpg" alt="Elsalvador Deluxe (Garden Wing)" loading="lazy"></div>
         <div class="body">
           <h3>Deluxe · Garden Wing</h3>
@@ -102,7 +112,7 @@
           </div>
         </div>
       </a>
-      <a class="room reveal" href="room-poolside-family-premier.html">
+      <a class="room reveal" href="rooms/poolside-family-premier/">
         <div class="ph"><img src="img/rooms/poolside-family-premier-2.jpg" alt="Poolside Family Premier" loading="lazy"></div>
         <div class="body">
           <h3>Poolside Family Premier</h3>
@@ -113,7 +123,7 @@
           </div>
         </div>
       </a>
-      <a class="room reveal" href="room-deluxe-family.html">
+      <a class="room reveal" href="rooms/deluxe-family/">
         <div class="ph"><img src="img/rooms/deluxe-family-1.jpg" alt="Elsalvador Deluxe Family" loading="lazy"></div>
         <div class="body">
           <h3>Deluxe Family</h3>
@@ -132,20 +142,20 @@
   <div class="wrap">
     <div class="head row reveal">
       <div><div class="eyebrow">Facilities</div><h2>Everything for a slow, happy day</h2></div>
-      <a href="facilities.html" class="btn btn-line">View facilities</a>
+      <a href="facilities/" class="btn btn-line">View facilities</a>
     </div>
     <div class="fac-grid">
-      <a href="facilities.html#pool" class="fac reveal"><img src="img/pool-guests.jpg" alt="Lagoon swimming pool" loading="lazy"><div><h3>Swimming pool</h3><p>Lagoon pool with waterfalls and jacuzzi</p></div></a>
-      <a href="facilities.html#cottages" class="fac reveal"><img src="img/cottage-3.jpg" alt="Day-use cottages on the beach" loading="lazy"><div><h3>Day-use cottages</h3><p>Thatched cottages and trellis by the beach</p></div></a>
-      <a href="facilities.html#ktv" class="fac reveal"><img src="img/ktv-room.jpg" alt="Buddy's KTV room" loading="lazy"><div><h3>Buddy's KTV</h3><p>Private karaoke rooms</p></div></a>
-      <a href="facilities.html#spa" class="fac reveal"><img src="img/spa-interior.jpg" alt="Elsa Spa" loading="lazy"><div><h3>Elsa Spa</h3><p>Massage and relaxation</p></div></a>
-      <a href="facilities.html#gym" class="fac reveal"><img src="img/gym.jpg" alt="Gym" loading="lazy"><div><h3>Gym</h3><p>Free for in-house guests</p></div></a>
-      <a href="facilities.html#hall" class="fac reveal"><img src="img/function-hall.jpg" alt="Function hall" loading="lazy"><div><h3>Function hall</h3><p>For celebrations and gatherings</p></div></a>
+      <a href="facilities/#pool" class="fac reveal"><img src="img/pool-guests.jpg" alt="Lagoon swimming pool" loading="lazy"><div><h3>Swimming pool</h3><p>Lagoon pool with waterfalls and jacuzzi</p></div></a>
+      <a href="facilities/#cottages" class="fac reveal"><img src="img/cottage-3.jpg" alt="Day-use cottages on the beach" loading="lazy"><div><h3>Day-use cottages</h3><p>Thatched cottages and trellis by the beach</p></div></a>
+      <a href="facilities/#ktv" class="fac reveal"><img src="img/ktv-room.jpg" alt="Buddy's KTV room" loading="lazy"><div><h3>Buddy's KTV</h3><p>Private karaoke rooms</p></div></a>
+      <a href="facilities/#spa" class="fac reveal"><img src="img/spa-interior.jpg" alt="Elsa Spa" loading="lazy"><div><h3>Elsa Spa</h3><p>Massage and relaxation</p></div></a>
+      <a href="facilities/#gym" class="fac reveal"><img src="img/gym.jpg" alt="Gym" loading="lazy"><div><h3>Gym</h3><p>Free for in-house guests</p></div></a>
+      <a href="facilities/#hall" class="fac reveal"><img src="img/function-hall.jpg" alt="Function hall" loading="lazy"><div><h3>Function hall</h3><p>For celebrations and gatherings</p></div></a>
     </div>
   </div>
 </section>
 
-<section class="coco-band" style="--bg:url(img/events/beach-banquet.jpg)">
+<section class="coco-band" style="background-image:linear-gradient(110deg,rgba(0,0,0,.92),rgba(0,0,0,.5)),url(img/coco-restaurant.jpg)">
   <div class="wrap reveal">
     <div class="eyebrow">Dining</div>
     <h2><em>Coco</em> Restaurant</h2>
@@ -154,7 +164,7 @@
       <div><small>Open daily</small><b>6:30 AM – 10:00 PM</b></div>
       <div><small>Table reservations</small><b>0966 201 4740</b></div>
     </div>
-    <a href="coco-restaurant.html" class="btn btn-sun">Visit Coco Restaurant</a>
+    <a href="coco-restaurant/" class="btn btn-sun">Visit Coco Restaurant</a>
   </div>
 </section>
 
@@ -168,7 +178,7 @@
         <div class="trow"><div><h4>Cottage</h4><small>8 AM – 5 PM · 10–12 pax</small></div><b>₱650</b></div>
         <div class="trow"><div><h4>Entrance fee</h4><small>Adult 11+ / Kids 4–10 · regular rate</small></div><div class="two"><b>₱250</b> / <b>₱220</b></div></div>
       </div>
-      <a href="tariff.html" class="btn btn-dark">Full day-use tariff</a>
+      <a href="day-use/" class="btn btn-dark">Full day-use tariff</a>
     </div>
     <div class="split-img reveal"><img class="main" src="img/cottage-exterior.jpg" alt="Guests in a thatched day-use cottage" loading="lazy"></div>
   </div>
@@ -181,13 +191,13 @@
       <div class="eyebrow">Functions &amp; events</div>
       <h2>Celebrate by the sea</h2>
       <p>Weddings, birthdays, reunions and company gatherings. Choose the function hall, the tropical garden, or a beachfront setup under string lights.</p>
-      <div class="cta" style="margin-top:28px"><a href="events.html" class="btn btn-sun">See past events</a><a href="contact.html" class="btn btn-ghost">Inquire</a></div>
+      <div class="cta" style="margin-top:28px"><a href="events/" class="btn btn-sun">See past events</a><a href="contact/" class="btn btn-ghost">Inquire</a></div>
     </div>
   </div>
 </section>
 
 <section style="padding-top:0">
-  <div class="wrap"><div class="band reveal"><h2>Plan your family getaway to Danao City</h2><div class="cta"><a href="contact.html" class="btn btn-dark">Book your stay</a><a href="tel:+639231455613" class="btn btn-line">Call +63 923 145 5613</a></div></div></div>
+  <div class="wrap"><div class="band reveal"><h2>Plan your family getaway to Danao City</h2><div class="cta"><a href="contact/" class="btn btn-dark">Book your stay</a><a href="tel:+639231455613" class="btn btn-line">Call +63 923 145 5613</a></div></div></div>
 </section>
 
 </main>
@@ -199,7 +209,7 @@
         <img class="logo" src="img/logo.png" alt="Elsalvador Beach Resort">
         <p style="color:rgba(255,255,255,.65);max-width:34ch">A family beach resort on the eastern coast of Cebu, 30 km north of Cebu City.</p>
       </div>
-      <div><h4>Explore</h4><ul><li><a href="index.html">Home</a></li><li><a href="rooms.html">Accommodation</a></li><li><a href="facilities.html">Facilities</a></li><li><a href="tariff.html">Day Use</a></li><li><a href="events.html">Events</a></li><li><a href="coco-restaurant.html">Coco Restaurant</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+      <div><h4>Explore</h4><ul><li><a href="./">Home</a></li><li><a href="rooms/">Accommodation</a></li><li><a href="facilities/">Facilities</a></li><li><a href="day-use/">Day Use</a></li><li><a href="events/">Events</a></li><li><a href="coco-restaurant/">Coco Restaurant</a></li><li><a href="contact/">Contact</a></li></ul></div>
       <div><h4>Reservations</h4><ul><li><a href="tel:+639231455613">+63 923 145 5613</a></li><li><a href="tel:+639166058070">+63 916 605 8070</a></li><li><a href="tel:+63325162252">(032) 516 2252</a></li><li><a href="mailto:sales@elsalvadorresort.com">sales@elsalvadorresort.com</a></li></ul></div>
       <div><h4>Visit</h4><ul><li>km 30, Barangay Sabang, Danao City, Cebu 6004, Philippines</li><li><a href="https://www.facebook.com/elsalvadorbeachresortofficial" target="_blank" rel="noopener">Facebook</a> · <a href="https://www.instagram.com/elsalvadorbeachresortofficial/" target="_blank" rel="noopener">Instagram</a></li></ul></div>
     </div>
@@ -236,8 +246,8 @@
       </div>
       <p class="small">For everyone's comfort, heavy meals are not allowed inside the rooms (except Garden View Family rooms with a mini kitchen). Snacks are welcome. If you'd like to bring food, you can rent a beachfront cottage or trellis, available until 5:00 PM.</p>
       <div class="actions">
-        <a href="contact.html" class="btn btn-sun">Book now</a>
-        <a href="rooms.html" class="btn btn-line" data-close>View rooms</a>
+        <a href="contact/" class="btn btn-sun">Book now</a>
+        <a href="rooms/" class="btn btn-line" data-close>View rooms</a>
       </div>
     </div>
   </div>

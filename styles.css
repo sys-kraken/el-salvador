@@ -51,8 +51,12 @@ p{color:var(--muted)}
 
 /* HERO (home) */
 .hero{position:relative;min-height:calc(100svh - var(--nav-h));display:flex;align-items:flex-end;color:#fff;overflow:hidden}
-.hero-bg{position:absolute;inset:0;background:var(--bg) center/cover;transform:scale(1.05);animation:drift 20s ease-out forwards}
-@keyframes drift{to{transform:scale(1)}}
+.hero-slides{position:absolute;inset:0}
+.hero-slide{position:absolute;inset:0;background-position:center;background-size:cover;opacity:0;transform:scale(1.08);transition:opacity 1.2s ease,transform 6s ease-out}
+.hero-slide.active{opacity:1;transform:scale(1)}
+.hero-dots{position:absolute;z-index:3;right:max(1.5rem,calc((100% - 100rem)/2));bottom:110px;display:flex;gap:10px}
+.hero-dots button{width:10px;height:10px;border-radius:999px;border:0;padding:0;background:rgba(255,255,255,.45);cursor:pointer;transition:.3s}
+.hero-dots button.active{width:28px;background:var(--sun-2)}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.78) 0%,rgba(0,0,0,.5) 40%,rgba(0,0,0,.15) 75%),linear-gradient(180deg,rgba(0,0,0,.35) 0%,rgba(0,0,0,.1) 45%,rgba(0,0,0,.75) 100%)}
 .hero .wrap{position:relative;z-index:2;padding:140px 0 120px}
 .tag{display:inline-block;font-size:.75rem;letter-spacing:.22em;text-transform:uppercase;border:1px solid rgba(255,255,255,.55);padding:8px 16px;border-radius:999px;margin-bottom:24px;background:rgba(255,255,255,.08);backdrop-filter:blur(6px)}
@@ -63,7 +67,7 @@ p{color:var(--muted)}
 
 /* PAGE HEADER (inner pages) */
 .phead{position:relative;color:#fff;padding:150px 0 80px;overflow:hidden}
-.phead::before{content:"";position:absolute;inset:0;background:var(--bg) center/cover}
+.phead{background-position:center;background-size:cover}
 .phead::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,.78))}
 .phead .wrap{position:relative;z-index:2}
 .phead h1{color:#fff;font-size:clamp(2.6rem,6vw,5rem);font-weight:400}
@@ -211,7 +215,7 @@ table.rt th.r{text-align:right;font-family:var(--sans);font-size:.72rem;color:va
 .masonry img{width:100%;border-radius:var(--radius);margin-bottom:18px;break-inside:avoid;cursor:zoom-in}
 
 /* COCO */
-.coco-band{background:linear-gradient(110deg,rgba(0,0,0,.92),rgba(0,0,0,.5)),var(--bg) center/cover;color:#fff}
+.coco-band{background-position:center;background-size:cover;color:#fff}
 .coco-band h2{color:#fff;font-size:clamp(2.4rem,5vw,4rem)}
 .coco-band h2 em{color:var(--sun-2)}
 .coco-band p{color:rgba(255,255,255,.88);max-width:52ch;margin:20px 0 30px}
@@ -287,7 +291,7 @@ footer .logo{height:70px;width:auto;margin-bottom:18px;filter:brightness(0) inve
 
 .reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}
 .reveal.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.hero-bg{animation:none;transform:none}}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.hero-slide{transform:none;transition:opacity .6s}}
 
 @media(max-width:1200px){
   .room-grid{grid-template-columns:repeat(2,1fr)}
@@ -323,6 +327,7 @@ footer .logo{height:70px;width:auto;margin-bottom:18px;filter:brightness(0) inve
   .quick-card div{padding:18px 20px}
   .quick-card strong{font-size:1.15rem}
   .hero .wrap{padding:100px 0 90px}
+  .hero-dots{bottom:60px;left:1.125rem;right:auto}
   .trow{flex-direction:column;align-items:flex-start;gap:8px}
   .trow .two{text-align:left}
   form.inq{grid-template-columns:1fr;padding:26px}
