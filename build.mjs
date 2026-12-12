@@ -523,6 +523,7 @@ pages['coco-restaurant.html'] = layout({
 <section>
   <div class="wrap split">
     <div class="reveal">
+      <img class="coco-logo" src="img/coco/coco-logo.jpg" alt="Coco Restaurant logo" width="710" height="320">
       <div class="eyebrow">Dine by the beach</div>
       <h2>From morning coffee to sunset dinners</h2>
       <p>Indulge in Coco Restaurant's delicious food from breakfast to dinner and enjoy the al fresco dining by the beach. Guests often mention the chicken cordon bleu and the relaxing sea view.</p>
@@ -532,7 +533,23 @@ pages['coco-restaurant.html'] = layout({
       </div>
       <div class="cta"><a href="${tel(SITE.coco)}" class="btn btn-sun">Call to reserve</a><a href="#reserve" class="btn btn-line">Send a message</a></div>
     </div>
-    <div class="split-img reveal"><img class="main arch" src="img/garden-terrace.jpg" alt="Al fresco seating in the garden" loading="lazy"></div>
+    <div class="split-img reveal" data-zoom><img class="main arch" src="img/coco/coco-dishes.jpg" alt="Coco Restaurant dishes: baby back ribs, tempura, seafood pasta and chicken" loading="lazy"></div>
+  </div>
+</section>
+<section class="coco-inside">
+  <div class="wrap">
+    <div class="head reveal" style="text-align:center;max-width:640px;margin:0 auto 40px">
+      <div class="eyebrow">Inside Coco</div>
+      <h2 style="font-size:clamp(2rem,3.6vw,3rem)">Open-air dining under the palms</h2>
+    </div>
+    <div class="coco-gal" data-zoom>${[
+      ['interior-1', 'Coco Restaurant dining room with the Coco sign'],
+      ['interior-2', 'Open-air tables beside the garden'],
+      ['interior-3', 'The bar with pendant lights'],
+      ['interior-4', 'Dining area and buffet counter'],
+      ['interior-5', 'Tables under the high timber roof'],
+      ['interior-6', 'Coco Restaurant seating'],
+    ].map(([f, a]) => `<img class="reveal" src="img/coco/${f}.jpg" alt="${a}" loading="lazy">`).join('')}</div>
   </div>
 </section>
 <section class="alt" id="reserve">
